@@ -8,7 +8,13 @@
 
 Generates an HTML changelog for the current release.
 
-This plugin is distributed as the standalone Go binary `semrel-plugin-generator-changelog-html`. Semrel executes the binary as a subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment variables, provides release context through `SEMREL_*` environment variables, reads standard output, and treats exit code `0` as success and any non-zero exit code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your `$PATH`.
+This plugin is distributed as the standalone Go binary
+`semrel-plugin-generator-changelog-html`. Semrel executes the binary as a
+subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment
+variables, provides release context through `SEMREL_*` environment variables,
+reads standard output, and treats exit code `0` as success and any non-zero exit
+code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your
+`$PATH`.
 
 ## Installation
 
@@ -20,13 +26,15 @@ go install github.com/SemRels/generator-changelog-html/cmd/plugin@latest
 
 ### Docker
 
-Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the GitHub Container Registry on every release:
+Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the
+GitHub Container Registry on every release:
 
 ```bash
 docker pull ghcr.io/semrels/generator-changelog-html:latest
 ```
 
-Images are signed with [cosign](https://github.com/sigstore/cosign) and include a full SBOM attestation. Verify the signature:
+Images are signed with [cosign](https://github.com/sigstore/cosign) and include
+a full SBOM attestation. Verify the signature:
 
 ```bash
 cosign verify ghcr.io/semrels/generator-changelog-html:latest \
@@ -51,7 +59,10 @@ plugins:
 
 ## Options
 
-Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passes each entry to the plugin as the environment variable shown in the table, so you can also set that variable directly (for example in your CI environment) instead of using `args`.
+Every option can be set as an entry under `args` in `.semrel.yaml`. semrel
+passes each entry to the plugin as the environment variable shown in the table,
+so you can also set that variable directly (for example in your CI environment)
+instead of using `args`.
 
 | Argument | Environment variable | Required | Description | Default |
 | --- | --- | --- | --- | --- |
@@ -78,7 +89,9 @@ Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passe
 
 ## Example behavior
 
-The plugin renders a complete HTML changelog using the release metadata and recent commits, then writes the generated document to standard output for semrel to consume.
+The plugin renders a complete HTML changelog using the release metadata and
+recent commits, then writes the generated document to standard output for semrel
+to consume.
 
 Set `SEMREL_PLUGIN_SIGNATURE=true` to append this footer element:
 
@@ -88,7 +101,8 @@ Set `SEMREL_PLUGIN_SIGNATURE=true` to append this footer element:
 
 ### New Contributors
 
-When `SEMREL_PLUGIN_FIRST_TIME_CONTRIBUTORS=true` (the default) and contributor data is available, the plugin appends a **New Contributors** section:
+When `SEMREL_PLUGIN_FIRST_TIME_CONTRIBUTORS=true` (the default) and contributor
+data is available, the plugin appends a **New Contributors** section:
 
 ```html
 <h3>New Contributors</h3>
@@ -97,7 +111,9 @@ When `SEMREL_PLUGIN_FIRST_TIME_CONTRIBUTORS=true` (the default) and contributor 
 </ul>
 ```
 
-The preferred data source is `SEMREL_CONTRIBUTORS`. For compatibility, the plugin also accepts `SEMREL_PLUGIN_CONTRIBUTORS_JSON` using the sibling changelog plugin format:
+The preferred data source is `SEMREL_CONTRIBUTORS`. For compatibility, the
+plugin also accepts `SEMREL_PLUGIN_CONTRIBUTORS_JSON` using the sibling
+changelog plugin format:
 
 ```json
 [
@@ -105,7 +121,8 @@ The preferred data source is `SEMREL_CONTRIBUTORS`. For compatibility, the plugi
 ]
 ```
 
-When semrel core provides `SEMREL_CONTRIBUTORS`, the plugin also understands richer contributor entries such as:
+When semrel core provides `SEMREL_CONTRIBUTORS`, the plugin also understands
+richer contributor entries such as:
 
 ```json
 [
@@ -121,11 +138,13 @@ When semrel core provides `SEMREL_CONTRIBUTORS`, the plugin also understands ric
 ]
 ```
 
-If the contributor payload is missing or invalid JSON, the section is skipped without failing the release.
+If the contributor payload is missing or invalid JSON, the section is skipped
+without failing the release.
 
 ### 🏆 Release MVP
 
-Set `SEMREL_PLUGIN_RELEASE_MVP=true` to append a **🏆 Release MVP** section for the top contributor in the release:
+Set `SEMREL_PLUGIN_RELEASE_MVP=true` to append a **🏆 Release MVP** section for
+the top contributor in the release:
 
 ```html
 <h3>🏆 Release MVP</h3>
