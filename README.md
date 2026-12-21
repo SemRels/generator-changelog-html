@@ -18,6 +18,14 @@ code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your
 
 ## Installation
 
+```sh
+semrel plugin install @semrel/generator-changelog-html
+```
+
+This installs the binary from the registry and records its checksums in
+`.semrel.lock`. See the [plugin documentation] for configuration, prerequisites,
+and dry-run behavior.
+
 ### Binary
 
 ```bash
@@ -154,3 +162,5 @@ the top contributor in the release:
 ## License
 
 Apache-2.0
+
+[plugin documentation]: https://www.semrel.io/plugins/generators/generator-changelog-html/
