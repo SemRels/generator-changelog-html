@@ -59,6 +59,8 @@ Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passe
 | `css_file` | `SEMREL_PLUGIN_CSS_FILE` | Optional | Path to a CSS file included by the HTML template. | None |
 | `max_commits` | `SEMREL_PLUGIN_MAX_COMMITS` | Optional | Maximum number of commits to include. | 100 |
 | `signature` | `SEMREL_PLUGIN_SIGNATURE` | Optional | Append an opt-in footer element linking to `semrel.io` at the end of the generated HTML entry. | `false` |
+| `skip_merge_commits` | `SEMREL_PLUGIN_SKIP_MERGE_COMMITS` | Optional | Leave automatic merge commits (`Merge branch …`, `Merge pull request …`, `Merge remote-tracking branch …`) out of the output. | `true` |
+| `conventional_only` | `SEMREL_PLUGIN_CONVENTIONAL_ONLY` | Optional | List only commits with a Conventional Commits header or a breaking change; everything else is left out instead of landing in Other Changes. | `false` |
 | `first_time_contributors` | `SEMREL_PLUGIN_FIRST_TIME_CONTRIBUTORS` | Optional | Append a **New Contributors** section when contributor data is available. Supports the legacy alias `SEMREL_PLUGIN_NEW_CONTRIBUTORS`. | `true` |
 | `release_mvp` | `SEMREL_PLUGIN_RELEASE_MVP` | Optional | Append a **🏆 Release MVP** section highlighting the top contributor for the release. Supports the legacy alias `SEMREL_PLUGIN_MVP`. | `false` |
 | `contributors_json` | `SEMREL_PLUGIN_CONTRIBUTORS_JSON` | Optional | Legacy contributor JSON payload. `SEMREL_CONTRIBUTORS` is preferred when semrel core provides it. | — |
