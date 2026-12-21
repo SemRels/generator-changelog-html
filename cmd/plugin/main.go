@@ -31,6 +31,8 @@ func run(stdout, stderr io.Writer, getenv func(string) string) int {
 
 	options := plugin.DefaultGenerateOptions()
 	options.Signature = envBool(getenv, "SEMREL_PLUGIN_SIGNATURE", false)
+	options.SkipMergeCommits = envBool(getenv, "SEMREL_PLUGIN_SKIP_MERGE_COMMITS", true)
+	options.ConventionalOnly = envBool(getenv, "SEMREL_PLUGIN_CONVENTIONAL_ONLY", false)
 	options.NewContributors = envBoolSynonyms(getenv, true, "SEMREL_PLUGIN_FIRST_TIME_CONTRIBUTORS", "SEMREL_PLUGIN_NEW_CONTRIBUTORS")
 	options.MVP = envBoolSynonyms(getenv, false, "SEMREL_PLUGIN_RELEASE_MVP", "SEMREL_PLUGIN_MVP")
 	options.AIDisclosure = envBool(getenv, "SEMREL_PLUGIN_AI_DISCLOSURE", false)
