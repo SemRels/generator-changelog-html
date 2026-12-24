@@ -176,7 +176,7 @@ prints the plugin output (`--json` prints the full response).
 ## Protocol
 
 The plugin speaks only the semrel gRPC plugin protocol ([ADR-001]) and requires
-a semrel core with gRPC plugin support ([SemRels/semrel#432]). It serves
+semrel 0.33.0 or later. It serves
 `ChangelogGeneratorPlugin.GenerateNotes` and `MetadataPlugin.GetInfo`. The legacy environment-variable/stdout
 protocol is no longer supported: running the binary directly prints a hint and
 exits with code 2 (`--version` still prints the version).
@@ -187,4 +187,3 @@ Apache-2.0
 
 [plugin documentation]: https://www.semrel.io/plugins/generators/generator-changelog-html/
 [ADR-001]: https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-001-grpc-plugin-transport.md
-[SemRels/semrel#432]: https://github.com/SemRels/semrel/pull/432
